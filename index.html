@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة حلب للحرف | فرصة استثمارية مربحة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8B4513; /* بني داكن - لون الطين والحجر الحلبي */
+            --secondary: #D4A574; /* ذهبي ترابي */
+            --accent: #2C3E50; /* أزرق داكن */
+            --light: #FFF8F0; /* عاجي */
+            --white: #FFFFFF;
+            --text: #333333;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--accent);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.3s, background 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 6rem 5% 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            background: linear-gradient(135deg, var(--light) 0%, #f0e6d8 100%);
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            background: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-item .number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-item .label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .hero-image {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .hero-image i {
+            font-size: 8rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .hero-image p {
+            font-weight: 500;
+            color: var(--accent);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Problem & Solution */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .card ul {
+            list-style: none;
+        }
+
+        .card ul li {
+            margin-bottom: 0.8rem;
+            padding-right: 1.5rem;
+            position: relative;
+        }
+
+        .card ul li::before {
+            content: "•";
+            color: var(--secondary);
+            font-size: 1.5rem;
+            position: absolute;
+            right: 0;
+            top: -4px;
+        }
+
+        /* Market */
+        .market-highlight {
+            background: var(--accent);
+            color: var(--white);
+            padding: 3rem;
+            border-radius: var(--radius);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .market-highlight .big-number {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--secondary);
+            display: block;
+        }
+
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .market-item {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .market-item i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Business Model */
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .model-item {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--secondary);
+        }
+
+        .model-item h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .model-item .percentage {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Financials */
+        .financial-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .financial-table th {
+            background: var(--accent);
+            color: var(--white);
+            padding: 1.2rem;
+            text-align: right;
+        }
+
+        .financial-table td {
+            padding: 1.2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .financial-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .financial-table tr:hover {
+            background: #f9f9f9;
+        }
+
+        .highlight-row {
+            background: #fdf5e6;
+            font-weight: 700;
+        }
+
+        /* Marketing */
+        .marketing-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .step {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            background: var(--white);
+            padding: 1.5rem 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 5%;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-section .btn {
+            background: var(--secondary);
+            color: var(--accent);
+            font-weight: 800;
+        }
+
+        .cta-section .btn:hover {
+            background: var(--white);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--accent);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fas fa-hands"></i> حلب للحرف
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#problem">المشكلة</a></li>
+                <li><a href="#solution">الحل</a></li>
+                <li><a href="#market">السوق</a></li>
+                <li><a href="#model">نموذج العمل</a></li>
+                <li><a href="#financials">الأرباح</a></li>
+            </ul>
+        </nav>
+        <a href="#cta" class="btn">استثمر الآن</a>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>حوّل حرف حلب <span>إلى ذهب</span></h1>
+            <p>منصة رقمية تربط الحرفيين والمنتجين المنزليين في حلب بالأسواق المحلية والدولية، مستفيدة من عودة أكثر من 460 ألف نازح وطلب متزايد على المنتجات التراثية والعصرية.</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="number">+461K</span>
+                    <span class="label">عائد إلى حلب (2026)</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number">+38</span>
+                    <span class="label">مجموعة حرفية نسائية</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number">46.7%</span>
+                    <span class="label">من طلبات الاستثمار الصناعي في سوريا</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <i class="fas fa-mosaic"></i>
+            <p>فسيفساء، نسيج، خرز، شموع، إيبوكسي... كنوز حلبية تنتظر من يروّج لها</p>
+        </div>
+    </section>
+
+    <section id="problem">
+        <div class="section-title">
+            <h2>المشكلة</h2>
+            <p>رغم الإرث الحرفي العريق، يواجه المنتجون في حلب تحديات تعيق تحويل مهاراتهم إلى دخل مستدام.</p>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>ضعف قنوات التسويق</h3>
+                <ul>
+                    <li>الاعتماد على البازارات الموسمية والطلبات الشخصية فقط.</li>
+                    <li>غياب منصة رقمية منظمة تعرض المنتجات لجمهور أوسع.</li>
+                    <li>صعوبة الوصول إلى المشترين خارج حلب.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <i class="fas fa-hand-holding-usd"></i>
+                <h3>هوامش ربح منخفضة</h3>
+                <ul>
+                    <li>المنافسة على الكمية بدل الجودة والحرفية.</li>
+                    <li>غياب التسعير العادل الذي يعكس قيمة العمل اليدوي.</li>
+                    <li>عدم القدرة على الوصول إلى أسواق التصدير.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="solution" style="background: #f9f5f0;">
+        <div class="section-title">
+            <h2>الحل: منصة حلب للحرف</h2>
+            <p>سوق إلكتروني متكامل + خدمة لوجستية + تدريب، يحوّل الحرفيين من منتجين مغمورين إلى علامات تجارية رقمية.</p>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <i class="fas fa-store"></i>
+                <h3>سوق إلكتروني</h3>
+                <p>منصة تعرض منتجات الحرفيين (فسيفساء، نسيج، خرز، شموع، إيبوكسي، مأكولات منزلية) مع صور احترافية وقصص المنتج. يتيح للعملاء الطلب من داخل حلب وخارجها.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-truck"></i>
+                <h3>خدمة توصيل وشحن</h3>
+                <p>شراكة مع شركات توصيل محلية لتوصيل الطلبات داخل حلب، وشحن دولي للمغتربين السوريين في تركيا وأوروبا والخليج، مع تغليف يحافظ على الطابع التراثي.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h3>تدريب وتمكين</h3>
+                <p>ورش عمل في التصوير، التسعير، إدارة المخزون، والتسويق الرقمي. بالتعاون مع مبادرات مثل "نقش" و"اقتصاد البيوت" لرفع جودة المنتجات وقابلية تسويقها.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-chart-line"></i>
+                <h3>تحليلات السوق</h3>
+                <p>توجيه الحرفيين نحو المنتجات الأكثر طلباً (مثل الديكورات الصغيرة، الهدايا، الإكسسوارات) بناءً على بيانات المنصة واتجاهات السوق.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="market">
+        <div class="section-title">
+            <h2>السوق المستهدف</h2>
+            <p>ثلاثة قطاعات رئيسية تضمن تدفق الإيرادات واستدامة النمو.</p>
+        </div>
+        <div class="market-highlight">
+            <span class="big-number">461,914</span>
+            <p>عائداً إلى حلب حتى مايو 2026 — أعلى عدد في سوريا، مما يخلق طلباً هائلاً على الأثاث، الديكور، والهدايا المنزلية.</p>
+        </div>
+        <div class="market-grid">
+            <div class="market-item">
+                <i class="fas fa-home"></i>
+                <h3>السوق المحلي (حلب)</h3>
+                <p>العائدون الجدد والمقيمون الذين يعيدون تأهيل منازلهم ويبحثون عن منتجات تراثية وعصرية بأسعار مناسبة.</p>
+            </div>
+            <div class="market-item">
+                <i class="fas fa-globe"></i>
+                <h3>المغتربون السوريون</h3>
+                <p>ملايين السوريين في تركيا، أوروبا، والخليج الذين يشترون الهدايا والمنتجات التراثية بأسعار مرتفعة عبر الإنترنت.</p>
+            </div>
+            <div class="market-item">
+                <i class="fas fa-plane-departure"></i>
+                <h3>السياحة الثقافية</h3>
+                <p>الزوار العرب والأجانب الذين يقصدون حلب القديمة وقلعتها، والذين يبحثون عن تذكارات أصلية عالية الجودة.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="model" style="background: #f9f5f0;">
+        <div class="section-title">
+            <h2>نموذج العمل والأرباح</h2>
+            <p>ثلاثة مصادر دخل متكاملة تضمن تدفقاً نقدياً من الشهر الأول.</p>
+        </div>
+        <div class="model-grid">
+            <div class="model-item">
+                <h3>عمولة على المبيعات</h3>
+                <span class="percentage">15%</span>
+                <p>تُقتطع من كل عملية بيع تتم عبر المنصة. لا رسوم على الحرفي حتى يتم البيع، مما يشجعه على الانضمام.</p>
+            </div>
+            <div class="model-item">
+                <h3>اشتراك مميز للحرفيين</h3>
+                <span class="percentage">$10/شهر</span>
+                <p>يمنح الحرفي صفحة موسعة، أولوية في الظهور، وتحليلات متقدمة. اشتراك اختياري.</p>
+            </div>
+            <div class="model-item">
+                <h3>خدمات إضافية</h3>
+                <span class="percentage">رسوم ثابتة</span>
+                <p>تصوير احترافي للمنتجات، تغليف هدايا، شحن دولي، وإعلانات ممولة داخل المنصة.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="financials">
+        <div class="section-title">
+            <h2>التكاليف والأرباح المتوقعة</h2>
+            <p>دراسة مالية مبدئية للسنة الأولى (بالدولار الأمريكي).</p>
+        </div>
+        <table class="financial-table">
+            <thead>
+                <tr>
+                    <th>البند</th>
+                    <th>التكلفة الشهرية</th>
+                    <th>التكلفة السنوية</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>تطوير المنصة (لمرة واحدة)</td>
+                    <td>—</td>
+                    <td>$8,000</td>
+                </tr>
+                <tr>
+                    <td>خادم واستضافة ونطاق</td>
+                    <td>$150</td>
+                    <td>$1,800</td>
+                </tr>
+                <tr>
+                    <td>تسويق وإعلانات رقمية</td>
+                    <td>$500</td>
+                    <td>$6,000</td>
+                </tr>
+                <tr>
+                    <td>تصوير المنتجات (مصور بدوام جزئي)</td>
+                    <td>$400</td>
+                    <td>$4,800</td>
+                </tr>
+                <tr>
+                    <td>رواتب فريق (2 موظفين)</td>
+                    <td>$1,200</td>
+                    <td>$14,400</td>
+                </tr>
+                <tr>
+                    <td>مصاريف تشغيلية أخرى</td>
+                    <td>$250</td>
+                    <td>$3,000</td>
+                </tr>
+                <tr class="highlight-row">
+                    <td><strong>إجمالي التكاليف</strong></td>
+                    <td><strong>$2,500</strong></td>
+                    <td><strong>$38,000</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <br>
+
+        <table class="financial-table">
+            <thead>
+                <tr>
+                    <th>الإيرادات المتوقعة (السنة الأولى)</th>
+                    <th>المبلغ</th>
+                </tr>
+    
