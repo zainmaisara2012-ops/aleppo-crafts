@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم — حلب للحرف</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--primary:#8B4513;--secondary:#D4A574;--accent:#2C3E50;--light:#FFF8F0;--white:#fff;--radius:14px}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Tajawal',sans-serif}
+  body{background:var(--light);color:#333;padding:2rem 5%}
+  h1{color:var(--accent);margin-bottom:1.5rem;text-align:center}
+  .box{background:var(--white);border-radius:var(--radius);padding:1.5rem;box-shadow:0 6px 20px rgba(0,0,0,.07);margin-bottom:1.5rem;max-width:900px;margin-inline:auto}
+  label{display:block;font-weight:700;margin-bottom:.4rem;color:var(--accent);font-size:.95rem}
+  input,textarea,select{width:100%;padding:.7rem;border:1px solid #ddd;border-radius:10px;margin-bottom:1rem;font-family:inherit;font-size:1rem}
+  button{background:var(--primary);color:#fff;border:none;padding:.7rem 1.5rem;border-radius:50px;font-weight:700;cursor:pointer;font-size:1rem}
+  button:hover{background:var(--accent)}
+  button.danger{background:#c0392b}
+  button.edit{background:var(--secondary);color:var(--accent)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.07);max-width:900px;margin-inline:auto}
+  th{background:var(--accent);color:#fff;padding:.8rem;text-align:right;font-size:.9rem}
+  td{padding:.8rem;border-bottom:1px solid #eee;font-size:.9rem}
+  tr:hover td{background:#fafafa}
+  .actions{display:flex;gap:.4rem}
+  .actions button{padding:.4rem .8rem;font-size:.85rem}
+  .login{margin:auto;max-width:400px;text-align:center;margin-top:15vh}
+  .toast{position:fixed;bottom:20px;left:20px;background:var(--accent);color:#fff;padding:1rem 1.5rem;border-radius:10px;display:none}
+  .warn{background:#fff3cd;border-right:4px solid #f0ad4e;padding:.8rem 1rem;border-radius:8px;font-size:.85rem;color:#856404;margin-bottom:1rem}
+  @media(max-width:600px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- شاشة الدخول -->
+<div id="loginScreen" class="login">
+  <div class="box">
+    <h1>🔐 دخول الأدمن</h1>
+    <p class="warn">كلمة المرور التجريبية: <b>aleppo2026</b></p>
+    <input type="password" id="pw" placeholder="كلمة المرور" onkeypress="if(event.key==='Enter')login()">
+    <button onclick="login()">دخول</button>
+  </div>
+</div>
+
+<!-- لوحة التحكم -->
+<div id="adminPanel" style="display:none">
+  <h1>لوحة تحكم المنتجات</h1>
+  <p style="text-align:center;color:#888;margin-bottom:1rem;font-size:.9rem">
+    <a href="index.html">← رجوع للموقع</a>
+  </p>
+
+  <div class="box">
+    <h2 style="color:var(--accent);margin-bottom:1rem;font-size:1.2rem">➕ إضافة منتج</h2>
+    <input type="hidden" id="editId">
+    <div class="row">
+      <div><label>اسم المنتج</label><input id="pName" placeholder="مثال: فسيفساء صغيرة"></div>
+      <div><label>السعر ($)</label><input id="pPrice" type="number" step="0.5" placeholder="15"></div>
+    </div>
+    <div class="row">
+      <div><label>اسم الحرفي</label><input id="pMaker" placeholder="أم محمد"></div>
+      <div><label>واتساب (بصيغة 9639xxxxxxxx)</label><input id="pPhone" placeholder="9639XXXXXXXX"></div>
+    </div>
+    <label>رابط الصورة (اختياري)</label>
+    <input id="pImage" placeholder="https://...">
+    <label>الوصف</label>
+    <textarea id="pDesc" rows="2" placeholder="وصف قصير للمنتج"></textarea>
+    <button onclick="saveProduct()" id="saveBtn">حفظ المنتج</button>
+    <button onclick="resetForm()" style="background:#999">إلغاء</button>
+  </div>
+
+  <h2 style="text-align:center;color:var(--accent);margin:2rem 0 1rem">📦 المنتجات (<span id="count">0</span>)</h2>
+  <table>
+    <thead><tr><th>الاسم</th><th>السعر</th><th>الحرفي</th><th>واتساب</th><th>إجراءات</th></tr></thead>
+    <tbody id="productsTable"></tbody>
+  </table>
+
+  <div class="box" style="margin-top:1.5rem;text-align:center">
+    <button onclick="exportData()">⬇️ تصدير JSON</button>
+    <button onclick="clearAll()" class="danger">🗑️ حذف كل المنتجات</button>
+    <button onclick="logout()" style="background:#999">خروج</button>
+  </div>
+
+  <p style="text-align:center;color:#999;font-size:.8rem;margin-top:1.5rem">
+    ⚠️ هذه النسخة تحفظ البيانات على جهازك فقط (localStorage). لا تشارك الرابط مع الآخرين كأدمن.
+  </p>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PASSWORD = "aleppo2026";
+const KEY = "aleppo_products";
+
+function login(){
+  const p = document.getElementById('pw').value;
+  if(p === PASSWORD){
+    sessionStorage.setItem('admin','1');
+    showPanel();
+  } else alert("كلمة المرور خاطئة");
+}
+
+function logout(){
+  sessionStorage.removeItem('admin');
+  location.reload();
+}
+
+function showPanel(){
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('adminPanel').style.display='block';
+  render();
+}
+
+if(sessionStorage.getItem('admin')==='1') showPanel();
+
+function getProducts(){return JSON.parse(localStorage.getItem(KEY)||'[]')}
+function setProducts(a){localStorage.setItem(KEY,JSON.stringify(a))}
+
+function saveProduct(){
+  const id = document.getElementById('editId').value;
+  const name = document.getElementById('pName').value.trim();
+  const price = document.getElementById('pPrice').value;
+  const maker = document.getElementById('pMaker').value.trim();
+  const phone = document.getElementById('pPhone').value.trim();
+  const image = document.getElementById('pImage').value.trim();
+  const desc = document.getElementById('pDesc').value.trim();
+
+  if(!name || !price){return toast("الاسم والسعر مطلوبان");}
+
+  const list = getProducts();
+  if(id){
+    const i = list.findIndex(p=>p.id==id);
+    list[i] = {...list[i],name,price,maker,phone,image,desc};
+  } else {
+    list.push({id:Date.now(),name,price,maker,phone,image,desc});
+  }
+  setProducts(list);
+  resetForm();
+  render();
+  toast("✅ تم الحفظ");
+}
+
+function editProduct(id){
+  const p = getProducts().find(x=>x.id==id);
+  document.getElementById('editId').value = p.id;
+  document.getElementById('pName').value = p.name;
+  document.getElementById('pPrice').value = p.price;
+  document.getElementById('pMaker').value = p.maker||'';
+  document.getElementById('pPhone').value = p.phone||'';
+  document.getElementById('pImage').value = p.image||'';
+  document.getElementById('pDesc').value = p.desc||'';
+  document.getElementById('saveBtn').textContent = "💾 تحديث";
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function deleteProduct(id){
+  if(!confirm("حذف المنتج؟")) return;
+  setProducts(getProducts().filter(p=>p.id!=id));
+  render();
+  toast("🗑️ تم الحذف");
+}
+
+function resetForm(){
+  ['editId','pName','pPrice','pMaker','pPhone','pImage','pDesc'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('saveBtn').textContent = "حفظ المنتج";
+}
+
+function render(){
+  const list = getProducts();
+  document.getElementById('count').textContent = list.length;
+  document.getElementById('productsTable').innerHTML = list.map(p=>`
+    <tr>
+      <td>${p.name}</td>
+      <td>$${p.price}</td>
+      <td>${p.maker||'-'}</td>
+      <td>${p.phone?'<a href="https://wa.me/'+p.phone+'" target="_blank">واتساب</a>':'-'}</td>
+      <td class="actions">
+        <button class="edit" onclick="editProduct(${p.id})">تعديل</button>
+        <button class="danger" onclick="deleteProduct(${p.id})">حذف</button>
+      </td>
+    </tr>`).join('') || '<tr><td colspan="5" style="text-align:center;color:#999">لا منتجات بعد</td></tr>';
+}
+
+function clearAll(){
+  if(confirm("حذف كل المنتجات نهائياً؟")){
+    localStorage.removeItem(KEY);render();toast("تم الحذف");
+  }
+}
+
+function exportData(){
+  const blob = new Blob([JSON.stringify(getProducts(),null,2)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'products.json';
+  a.click();
+}
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display='block';
+  setTimeout(()=>t.style.display='none',2000);
+}
+</script>
+</body>
+</html>
